@@ -86,4 +86,21 @@ Edit the commit message with what the changes do. Next push the branch to your f
 
       $ git push origin change-branch`
 
-Origin is your fork. The push output will include a URL where it pushed the branch. Paste the URL into your browser. You can review the changes and when ready press the "Create Pull Request" button. This creates the PR in the upstream repo. At this point developers (really anyone) can review the changes and create comments that recommend changes. 
+Origin is your fork. The push output will include a URL where it pushed the branch. Paste the URL into your browser. You can review the changes and when ready press the "Create Pull Request" button. This creates the PR in the upstream repo. At this point developers (really anyone) can review the changes and create comments that recommend changes.
+
+## Responding to review comments
+
+You can discuss the proposed changes in the comments during review and make code changes in the source files and updte the PR as follows:
+
+`Steps
+
+      $ git add changed-files
+
+      $ git commit --amend
+
+      $ git push -f origin change-branch`
+
+The "commit --amend" updates the existing commit instead of creating a new one. The "push -f" overwrites the existing branch in your fork. The push is immediately visible to all upstream reviewers. When reviewers agree with the changes a maintainer can press the "Merge" button which automatically merges the changes from your fork to upstream.
+
+
+
