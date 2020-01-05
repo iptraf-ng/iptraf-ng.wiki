@@ -102,5 +102,27 @@ You can discuss the proposed changes in the comments during review and make code
 
 The "commit --amend" updates the existing commit instead of creating a new one. The "push -f" overwrites the existing branch in your fork. The push is immediately visible to all upstream reviewers. When reviewers agree with the changes a maintainer can press the "Merge" button which automatically merges the changes from your fork to upstream.
 
+At this point you can delete the "change-branch" in your fork and in your local workspace. Everything is preserved upstream.
+
+## Dealing with change conflicts
+
+Occasionally a PR is merged that causes conflicts in your PR. You can resolve the changes as follows.
+
+`Steps
+
+      $ git remote update
+
+      $ git rebase upstream/master`
+
+The rebase may include changes that cannot be automatically resolved. When this happens edit the problem files and resolve the conflicts. Continue with the rebase.
+
+`Steps
+
+     $ git add edited-files
+
+     $ git rebase --continue
+
+     $ git push -f origin change-branch`
+
 
 
