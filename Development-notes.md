@@ -4,7 +4,9 @@ This describes a development process that works with this repo.
 
 Start with creating a fork by pressing the "Fork" button on the home page. This will create the fork in your account. Clone the fork in a local directory and set it up for development.
 
-`       $ mkdir projects
+`Steps
+
+       $ mkdir projects
 
        $ git clone https://github.com/XXXXXX/iptraf-ng
 
@@ -14,7 +16,9 @@ XXXXXX is replaced by your account name.
 
 Add upstream and the PRs to the local workspace by editing the .git/config file:
 
-`      $ cat .git/config
+`The .git/config file
+
+    $ cat .git/config
 
     [core]
 
@@ -49,6 +53,37 @@ Add upstream and the PRs to the local workspace by editing the .git/config file:
 
 The "remote upstream" stanza references the upstream repo and the PRs. Now get upstream.
 
-`      $ git remote update`
+`Steps
+      $ git remote update`
+
+## Making chages
+
+When you want to make changes get the latest upstream changes, create a work branch that will become the PR. 
 
 You will now have your fork and master in your workspace.
+
+`Steps
+
+      $ git remote update
+
+      $ git checkout master
+
+      $ git reset --hard upstream/master
+
+      $ git checkout -b change-branch`
+
+You now have the latest upstream changes in the branch that will become the PR. Make your changes, build and test. When ready:
+
+`Steps
+
+      $ git add your-changed-files
+
+      $ git commit -s`
+
+Edit the commit message with what the changes do. Next push the branch to your fork and create the PR.
+
+`Steps
+
+      $ git push origin change-branch`
+
+Origin is your fork. The push output will include a URL where it pushed the branch. Paste the URL into your browser. You can review the changes and when ready press the "Create Pull Request" button. This creates the PR in the upstream repo. At this point developers (really anyone) can review the changes and create comments that recommend changes. 
